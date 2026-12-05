@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Nova — Khảo sát Hành vi Xanh &amp; Phát thải Cá nhân</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QRCode.js for dynamic URL QR generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nova: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Highlight checked radio/checkbox cards */
+        .choice-card:has(input:checked) {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+            box-shadow: 0 4px 12px -2px rgba(22, 163, 74, 0.14);
+        }
+
+        .choice-card:has(input:checked) .choice-badge {
+            background-color: #16a34a;
+            color: #ffffff;
+            border-color: #16a34a;
+        }
+
+        /* TikTok QR Card styling */
+        .tiktok-qr-surface {
+            background: radial-gradient(circle at 50% 0%, rgba(254, 44, 85, 0.06), transparent 65%),
+                        radial-gradient(circle at 85% 90%, rgba(37, 244, 238, 0.08), transparent 60%),
+                        #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-green-50/70 to-teal-50 min-h-screen text-slate-800 font-sans antialiased selection:bg-nova-200 selection:text-nova-900">
+
+    <!-- STICKY TOP PROGRESS BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-nova-200/80 shadow-xs">
+        <div class="max-w-3xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-nova-600 to-teal-700 text-white flex items-center justify-center font-extrabold text-xs tracking-wider shadow-xs shrink-0">
+                        NOVA
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                            Team Nova — Khảo sát Hành vi Xanh &amp; Phát thải Cá nhân
+                        </p>
+                        <p id="step-label" class="text-[11px] font-semibold text-nova-700">
+                            Trang 1 / 2 • Phiếu khảo sát (11 câu hỏi)
+                        </p>
+                    </div>
+                </div>
+                <div class="text-right shrink-0">
+                    <span id="progress-percent" class="text-xs sm:text-sm font-extrabold text-nova-700">0%</span>
+                    <span id="progress-detail" class="block text-[11px] text-slate-500">0/10 câu bắt buộc</span>
+                </div>
+            </div>
+            <div class="w-full h-2 bg-nova-100 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-nova-500 via-emerald-500 to-teal-600 rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- =============================================================== -->
+        <!-- TRANG 1 — PHIẾU KHẢO SÁT (11 CÂU HỎI)                          -->
+        <!-- =============================================================== -->
+        <section id="page-1" class="fade-in space-y-5">
+
+            <!-- Intro Card -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-nova-200/80">
+                <div class="h-2.5 bg-gradient-to-r from-nova-500 via-emerald-500 to-teal-600"></div>
+                <div class="p-6 sm:p-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nova-100 text-nova-800 text-xs font-semibold mb-3">
+                        <svg class="w-4 h-4 text-nova-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                        </svg>
+                        <span>Team Nova • Sống Xanh &amp; Trách Nhiệm Khí Hậu</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                        Team Nova — Khảo sát Hành vi Xanh &amp; Phát thải Cá nhân
+                    </h1>
+                    <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Xin chào! Cảm ơn bạn đã dành chút thời gian chia sẻ góc nhìn của mình về thói quen sống xanh, mức độ quan tâm đến dấu chân phát thải cá nhân cũng như kỳ vọng đối với các công cụ kết nối trách nhiệm môi trường giữa cá nhân và doanh nghiệp.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>💾 Tự động lưu nháp trên trình duyệt của bạn</span>
+                        <span class="font-semibold text-rose-600">* Bắt buộc hoàn thành trước khi sang Trang 2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Survey Form -->
+            <form id="survey-form" novalidate class="space-y-5">
+
+                <!-- CÂU 1 -->
+                <div id="card-q1" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <label for="q1" class="block text-base sm:text-lg font-bold text-slate-900 mb-3">
+                        1. Bạn tên là gì? <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="q1" name="q1" placeholder="Nhập họ và tên hoặc tên gọi thân mật của bạn..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nova-500 focus:border-nova-500 transition">
+                    <p id="err-q1" class="hidden mt-2 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng nhập tên của bạn ở câu 1.
+                    </p>
+                </div>
+
+                <!-- CÂU 2 -->
+                <div id="card-q2" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <fieldset>
+                        <legend class="text-base sm:text-lg font-bold text-slate-900 mb-3.5">
+                            2. Bạn bao nhiêu tuổi? <span class="text-rose-500">*</span>
+                        </legend>
+                        <div class="space-y-2.5">
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q2" value="A. Dưới 16 tuổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">A</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Dưới 16 tuổi</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q2" value="B. Từ 16 đến 22 tuổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">B</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Từ 16 đến 22 tuổi</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q2" value="C. Từ 22 đến 30 tuổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">C</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Từ 22 đến 30 tuổi</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q2" value="D. Từ 30 đến 45 tuổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">D</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Từ 30 đến 45 tuổi</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q2" value="E. Trên 45 tuổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">E</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Trên 45 tuổi</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <p id="err-q2" class="hidden mt-2.5 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng chọn độ tuổi của bạn ở câu 2.
+                    </p>
+                </div>
+
+                <!-- CÂU 3 -->
+                <div id="card-q3" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <label for="q3" class="block text-base sm:text-lg font-bold text-slate-900 mb-3">
+                        3. Bạn đang làm gì? <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="q3" name="q3" placeholder="Ví dụ: Học sinh, Sinh viên, Nhân viên văn phòng, Freelancer..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nova-500 focus:border-nova-500 transition">
+                    <p id="err-q3" class="hidden mt-2 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng cho biết công việc hoặc tình trạng hiện tại của bạn ở câu 3.
+                    </p>
+                </div>
+
+                <!-- CÂU 4 -->
+                <div id="card-q4" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <label for="q4" class="block text-base sm:text-lg font-bold text-slate-900 mb-3">
+                        4. Bạn là người ở đâu? <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="q4" name="q4" placeholder="Nhập tỉnh/thành phố hoặc khu vực bạn đang sinh sống..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nova-500 focus:border-nova-500 transition">
+                    <p id="err-q4" class="hidden mt-2 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng nhập nơi ở của bạn ở câu 4.
+                    </p>
+                </div>
+
+                <!-- CÂU 5 (OPTIONAL PHOTO UPLOAD) -->
+                <div id="card-q5" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <label class="block text-base sm:text-lg font-bold text-slate-900">
+                            5. Bạn có thể đăng tải ảnh về bản thân mình được không?
+                        </label>
+                        <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Không bắt buộc</span>
+                    </div>
+
+                    <div id="q5-dropzone" class="relative border-2 border-dashed border-nova-300 hover:border-nova-500 bg-nova-50/40 hover:bg-nova-50/80 rounded-2xl p-6 text-center cursor-pointer transition-all">
+                        <input type="file" id="q5-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+
+                        <div id="q5-empty-state" class="flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-2xl bg-nova-100 text-nova-700 flex items-center justify-center mb-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                                </svg>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-800">Nhấn để chọn ảnh hoặc kéo thả file JPG/PNG vào đây</p>
+                            <p class="text-xs text-slate-500 mt-1">Ảnh chỉ hiển thị xem trước trên trình duyệt của bạn</p>
+                        </div>
+
+                        <div id="q5-preview-state" class="hidden flex-col items-center">
+                            <div class="relative inline-block">
+                                <img id="q5-preview-img" src="" alt="Ảnh xem trước của bạn" class="w-32 h-32 sm:w-40 sm:h-40 object-cover rounded-2xl border-2 border-nova-500 shadow-md">
+                                <button type="button" id="q5-remove-btn" title="Xóa ảnh" class="absolute -top-2.5 -right-2.5 px-2.5 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md transition cursor-pointer">
+                                    ✕ Xóa ảnh
+                                </button>
+                            </div>
+                            <p id="q5-file-caption" class="mt-2.5 text-xs font-semibold text-nova-800 truncate max-w-xs"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CÂU 6 -->
+                <div id="card-q6" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <fieldset>
+                        <legend class="text-base sm:text-lg font-bold text-slate-900 mb-3.5">
+                            6. Bạn có quan tâm đến môi trường không? <span class="text-rose-500">*</span>
+                        </legend>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q6" value="A. Không" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">A</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Không</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q6" value="B. Ít để tâm" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">B</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Ít để tâm</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q6" value="C. Có quan tâm" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">C</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Có quan tâm</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q6" value="D. Quan tâm kĩ lưỡng" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">D</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Quan tâm kĩ lưỡng</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <p id="err-q6" class="hidden mt-2.5 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng chọn mức độ quan tâm đến môi trường ở câu 6.
+                    </p>
+                </div>
+
+                <!-- CÂU 7 -->
+                <div id="card-q7" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <fieldset>
+                        <legend class="text-base sm:text-lg font-bold text-slate-900 mb-3.5">
+                            7. Bạn có tin vào việc thay đổi thói quen xanh sẽ giúp môi trường tốt lên không? <span class="text-rose-500">*</span>
+                        </legend>
+                        <div class="space-y-2.5">
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q7" value="A. Có & luôn cố gắng thay đổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">A</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Có &amp; luôn cố gắng thay đổi</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q7" value="B. Có nhưng mà chưa thay đổi được nhiều" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">B</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Có nhưng mà chưa thay đổi được nhiều</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q7" value="C. Không nhưng vẫn cố gắng thay đổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">C</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Không nhưng vẫn cố gắng thay đổi</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q7" value="D. Không tin nên không thay đổi" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">D</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Không tin nên không thay đổi</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <p id="err-q7" class="hidden mt-2.5 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng chọn một đáp án ở câu 7.
+                    </p>
+                </div>
+
+                <!-- CÂU 8 -->
+                <div id="card-q8" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <fieldset>
+                        <legend class="text-base sm:text-lg font-bold text-slate-900 mb-3.5">
+                            8. Bạn có nhu cầu tìm hiểu xem mình đang ở mức phát thải ở mức nào không? <span class="text-rose-500">*</span>
+                        </legend>
+                        <div class="space-y-2.5">
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q8" value="A. Có tò mò, đã từng tìm hiểu rất kĩ và biết mình ở mức nào." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">A</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Có tò mò, đã từng tìm hiểu rất kĩ và biết mình ở mức nào.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q8" value="B. Có tò mò nhưng chưa tìm hiểu sâu." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">B</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Có tò mò nhưng chưa tìm hiểu sâu.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q8" value="C. Không mặn mà lắm nhưng nếu có thì tốt." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">C</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Không mặn mà lắm nhưng nếu có thì tốt.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q8" value="D. Không có nhu cầu vì sẽ không thay đổi được gì cả." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">D</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Không có nhu cầu vì sẽ không thay đổi được gì cả.</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <p id="err-q8" class="hidden mt-2.5 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng chọn mức độ nhu cầu của bạn ở câu 8.
+                    </p>
+                </div>
+
+                <!-- CÂU 9 (CHECKBOXES - MULTI SELECT) -->
+                <div id="card-q9" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <fieldset>
+                        <legend class="text-base sm:text-lg font-bold text-slate-900 mb-1">
+                            9. Bạn lo ngại điều gì dưới đây? <span class="text-rose-500">*</span>
+                        </legend>
+                        <p class="text-xs font-semibold text-nova-700 mb-3.5">
+                            (Có thể tích nhiều hơn 1 — chọn ít nhất 1 mục)
+                        </p>
+                        <div class="space-y-2.5">
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="A. Ô nhiễm là do doanh nghiệp không phải do cá nhân." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">A</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Ô nhiễm là do doanh nghiệp không phải do cá nhân.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="B. Thay đổi lối sống xanh sẽ tốn nhiều chi phí, cuộc sống đảo lộn,... ảnh hưởng cuộc sống đời thường." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">B</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Thay đổi lối sống xanh sẽ tốn nhiều chi phí, cuộc sống đảo lộn,... ảnh hưởng cuộc sống đời thường.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="C. Không rõ nếu bản thân thay đổi sẽ giúp môi trường tốt lên hay chỉ vẫn vậy." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">C</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Không rõ nếu bản thân thay đổi sẽ giúp môi trường tốt lên hay chỉ vẫn vậy.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="D. Chưa được hỗ trợ nhận thức và hành động cần bắt đầu từ đâu, làm những gì." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">D</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Chưa được hỗ trợ nhận thức và hành động cần bắt đầu từ đâu, làm những gì.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="E. Tin rằng thay đổi không giúp môi trường khá lên." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">E</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Tin rằng thay đổi không giúp môi trường khá lên.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="F. Bây giờ thay đổi đã quá muộn nên không để tâm." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">F</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Bây giờ thay đổi đã quá muộn nên không để tâm.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="G. Chưa nhận thức được những hành động nào gây ra bao nhiêu khí phát thải và những phương án thay thế." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">G</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Chưa nhận thức được những hành động nào gây ra bao nhiêu khí phát thải và những phương án thay thế.</span>
+                            </label>
+                            <label class="choice-card flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="checkbox" name="q9" value="H. Khi thay đổi thì không ai để ý, công nhận hay đồng hành nên dễ nản." class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 mt-0.5">H</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Khi thay đổi thì không ai để ý, công nhận hay đồng hành nên dễ nản.</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <p id="err-q9" class="hidden mt-2.5 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng chọn ít nhất 1 mục lo ngại ở câu 9.
+                    </p>
+                </div>
+
+                <!-- CÂU 10 (CONDITIONAL TOOL NAME) -->
+                <div id="card-q10" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <fieldset>
+                        <legend class="text-base sm:text-lg font-bold text-slate-900 mb-3.5">
+                            10. Bạn đã từng dùng công cụ đo lường phát thải cá nhân và/hoặc hành vi xanh cá nhân nào chưa? <span class="text-rose-500">*</span>
+                        </legend>
+                        <div class="space-y-2.5">
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q10" value="A. Chưa" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">A</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Chưa</span>
+                            </label>
+
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q10" value="B. Đã dùng" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">B</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Đã dùng: <span class="text-slate-500 font-normal">(cho biết tên)</span></span>
+                            </label>
+
+                            <label class="choice-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q10" value="C. Đang dùng" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">C</span>
+                                <span class="text-sm sm:text-base font-medium text-slate-800">Đang dùng: <span class="text-slate-500 font-normal">(cho biết tên)</span></span>
+                            </label>
+                        </div>
+
+                        <!-- Conditional input when B or C is selected -->
+                        <div id="q10-tool-box" class="hidden mt-4 p-4 rounded-2xl bg-nova-50/70 border border-nova-200 fade-in">
+                            <label for="q10-tool-input" id="q10-tool-label" class="block text-xs sm:text-sm font-bold text-nova-900 mb-2">
+                                Tên công cụ đo lường phát thải / hành vi xanh: <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="q10-tool-input" placeholder="Nhập tên công cụ hoặc ứng dụng bạn đã/đang sử dụng..."
+                                class="w-full px-4 py-2.5 rounded-xl border border-nova-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-nova-500 transition">
+                        </div>
+                    </fieldset>
+                    <p id="err-q10" class="hidden mt-2.5 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng chọn một phương án và nhập tên công cụ (nếu chọn B hoặc C).
+                    </p>
+                </div>
+
+                <!-- CÂU 11 -->
+                <div id="card-q11" class="question-card bg-white rounded-2xl p-5 sm:p-7 shadow-xs border border-nova-100 transition-all">
+                    <fieldset>
+                        <legend class="text-base sm:text-lg font-bold text-slate-900 mb-3.5 leading-relaxed">
+                            11. Nếu sắp tới sẽ có công cụ hỗ trợ và vận động sự tham gia, đóng góp của cả doanh nghiệp và cá nhân, so sánh tổng lượng phát thải của đôi bên và giúp mọi người có góc nhìn bao quát, khách quan về sự công bằng và trách nhiệm cho việc bảo vệ môi trường, bạn có muốn thử một lần không? <span class="text-rose-500">*</span>
+                        </legend>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="choice-card flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q11" value="A. Có" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">A</span>
+                                <span class="text-base font-semibold text-slate-800">Có</span>
+                            </label>
+                            <label class="choice-card flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-nova-400 cursor-pointer transition-all">
+                                <input type="radio" name="q11" value="B. Không" class="sr-only">
+                                <span class="choice-badge w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 shrink-0">B</span>
+                                <span class="text-base font-semibold text-slate-800">Không</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <p id="err-q11" class="hidden mt-2.5 text-xs font-semibold text-rose-600">
+                        ⚠️ Vui lòng chọn Có hoặc Không ở câu 11.
+                    </p>
+                </div>
+
+                <!-- PRIMARY CTA BUTTON -->
+                <div class="pt-2 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <button type="button" id="clear-draft-btn" class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-white border border-slate-200/90 transition cursor-pointer">
+                        Xóa toàn bộ nháp
+                    </button>
+                    <button type="submit" id="next-page-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-nova-600 to-teal-600 hover:from-nova-700 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-nova-600/25 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+                        <span>Tiếp tục (Next)</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TRANG 2 — CẢM ƠN & KẾT NỐI (MẶT SAU / SAU KHI BẤM NEXT)        -->
+        <!-- =============================================================== -->
+        <section id="page-2" class="hidden fade-in space-y-6 pb-12">
+
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-nova-200">
+                <!-- Thank You Banner -->
+                <div class="relative bg-gradient-to-br from-nova-700 via-emerald-700 to-teal-800 px-6 py-10 sm:px-10 sm:py-12 text-center text-white overflow-hidden">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center shadow-lg">
+                        <svg class="w-9 h-9 text-nova-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+                        Cảm ơn vì đã tham gia khảo sát
+                    </h2>
+                    <p class="mt-2 text-base sm:text-xl font-medium text-nova-100 italic">
+                        Thanks for giving us a try
+                    </p>
+                    <p id="respondent-greeting" class="mt-3 text-xs sm:text-sm text-emerald-100/95 max-w-xl mx-auto">
+                        Câu trả lời của bạn đã được lưu lại. Hãy kết nối cùng <strong>Team Nova</strong> qua các kênh mạng xã hội dưới đây nhé!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-9">
+
+                    <!-- FACEBOOK AVATAR BLOCK FOR TEAM NOVA -->
+                    <div class="flex flex-col items-center text-center">
+                        <div class="relative">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-blue-600 via-nova-500 to-teal-500 shadow-lg">
+                                <div class="w-full h-full rounded-full bg-[#fcf9f7] overflow-hidden flex items-center justify-center border-2 border-white">
+                                    <!-- NOVA Emblem SVG -->
+                                    <svg id="fb-avatar-svg" viewBox="0 0 200 200" class="w-full h-full">
+                                        <circle cx="100" cy="100" r="96" fill="#fcf9f7" />
+                                        <circle cx="100" cy="100" r="88" fill="none" stroke="#8c5a5a" stroke-width="1.5" opacity="0.65" />
+                                        <ellipse cx="100" cy="100" rx="68" ry="29" transform="rotate(-24 100 100)" fill="none" stroke="#8c5a5a" stroke-width="1.2" opacity="0.65" />
+                                        <ellipse cx="100" cy="100" rx="68" ry="29" transform="rotate(28 100 100)" fill="none" stroke="#8c5a5a" stroke-width="1.2" opacity="0.65" />
+                                        <circle cx="48" cy="76" r="3" fill="#8c5a5a" />
+                                        <circle cx="152" cy="122" r="3" fill="#8c5a5a" />
+                                        <circle cx="136" cy="56" r="2.5" fill="#8c5a5a" />
+                                        <text x="100" y="109" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="36" fill="#7c3f3f" letter-spacing="2">NOVA</text>
+                                        <text x="100" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="10" fill="#7c3f3f" letter-spacing="1.5">UNIQUE TO LEAD</text>
+                                    </svg>
+                                    <img id="fb-avatar-photo" src="" alt="Avatar Facebook Team Nova" class="hidden w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <span class="absolute bottom-0.5 right-0.5 w-8 h-8 rounded-full bg-blue-600 text-white border-2 border-white flex items-center justify-center shadow-md" title="Facebook Page">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                                </svg>
+                            </span>
+                        </div>
+
+                        <span class="mt-3 inline-block text-[11px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-0.5 rounded-full border border-blue-100">
+                            Avatar Facebook • Team Nova
+                        </span>
+                        <h3 id="fb-page-name" class="mt-1.5 text-lg sm:text-xl font-extrabold text-slate-900">Team Nova</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Unique To Lead • Hành vi Xanh &amp; Đo Lường Phát Thải</p>
+
+                        <div class="mt-2.5 flex items-center gap-3">
+                            <input type="file" id="fb-avatar-upload" accept="image/*" class="hidden">
+                            <button type="button" id="change-fb-avatar-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition cursor-pointer">
+                                📷 Đổi ảnh Avatar thật
+                            </button>
+                            <button type="button" id="reset-fb-avatar-btn" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                                Dùng mặc định
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DIVIDER -->
+                    <div class="relative flex items-center justify-center">
+                        <div class="border-t border-slate-200 w-full"></div>
+                        <span class="bg-white px-4 text-xs font-bold uppercase tracking-widest text-slate-400 shrink-0">
+                            Mã QR Mạng Xã Hội Của Page
+                        </span>
+                        <div class="border-t border-slate-200 w-full"></div>
+                    </div>
+
+                    <!-- SOCIAL QR CARDS: FACEBOOK, TIKTOK (@team.nova527), INSTAGRAM -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+                        <!-- FACEBOOK QR CARD -->
+                        <div class="bg-slate-50/70 hover:bg-white rounded-2xl p-5 border-2 border-blue-100 hover:border-blue-500 shadow-xs hover:shadow-md transition-all flex flex-col items-center justify-between">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                                    </svg>
+                                </span>
+                                <span class="font-bold text-sm text-slate-800">Facebook</span>
+                            </div>
+
+                            <div id="qr-container-facebook" class="w-40 h-40 bg-white p-2.5 rounded-2xl border border-slate-200 flex items-center justify-center overflow-hidden shadow-inner"></div>
+
+                            <div class="mt-3 text-center w-full space-y-1.5">
+                                <a id="link-facebook" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="block text-xs font-bold text-blue-700 hover:underline truncate">
+                                    fb.com/TeamNova
+                                </a>
+                                <button type="button" onclick="openQrEditor('facebook', 'Facebook')" class="text-[11px] font-semibold text-slate-500 hover:text-blue-600 underline underline-offset-2 cursor-pointer">
+                                    Tải ảnh QR / Nhập link
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TIKTOK QR CARD (@team.nova527 - OFFICIAL TEAM NOVA) -->
+                        <div class="relative tiktok-qr-surface rounded-2xl p-5 border-2 border-slate-900 shadow-md hover:shadow-xl transition-all flex flex-col items-center justify-between">
+                            <span class="absolute -top-3 px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold tracking-wider uppercase shadow">
+                                QR TikTok Team Nova
+                            </span>
+
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                                    </svg>
+                                </span>
+                                <span class="font-extrabold text-sm text-slate-900">TikTok</span>
+                            </div>
+
+                            <!-- TikTok Matrix QR with Nova + TikTok center emblem -->
+                            <div id="qr-container-tiktok" class="relative w-40 h-40 bg-white p-2.5 rounded-2xl border border-slate-200 flex items-center justify-center overflow-hidden shadow-inner">
+                                <svg id="tiktok-matrix-svg" viewBox="0 0 140 140" class="w-full h-full" role="img" aria-label="Mã QR TikTok Team Nova @team.nova527">
+                                    <!-- Background -->
+                                    <rect width="140" height="140" rx="8" fill="#ffffff" />
+                                    <!-- Top-left Finder -->
+                                    <rect x="6" y="6" width="34" height="34" rx="8" fill="#0f172a" />
+                                    <rect x="11" y="11" width="24" height="24" rx="5" fill="#ffffff" />
+                                    <circle cx="23" cy="23" r="7.5" fill="#0f172a" />
+                                    <!-- Top-right Finder -->
+                                    <rect x="100" y="6" width="34" height="34" rx="8" fill="#0f172a" />
+                                    <rect x="105" y="11" width="24" height="24" rx="5" fill="#ffffff" />
+                                    <circle cx="117" cy="23" r="7.5" fill="#0f172a" />
+                                    <!-- Bottom-left Finder -->
+                                    <rect x="6" y="100" width="34" height="34" rx="8" fill="#0f172a" />
+                                    <rect x="11" y="105" width="24" height="24" rx="5" fill="#ffffff" />
+                                    <circle cx="23" cy="117" r="7.5" fill="#0f172a" />
+                                    <!-- Procedural QR Matrix Dots injected by JS -->
+                                    <g id="tiktok-matrix-dots"></g>
+                                    <!-- Center Badge: NOVA + TikTok note -->
+                                    <circle cx="70" cy="70" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                                    <text x="70" y="67" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="8.5" fill="#7c3f3f">NOVA</text>
+                                    <text x="70" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="6.5" fill="#0f172a">♪ TikTok</text>
+                                </svg>
+                                <img id="tiktok-custom-img" src="" alt="QR TikTok tùy chỉnh" class="hidden w-full h-full object-contain rounded-lg">
+                            </div>
+
+                            <div class="mt-3 text-center w-full space-y-2">
+                                <a id="link-tiktok" href="https://www.tiktok.com/@team.nova527" target="_blank" rel="noopener noreferrer" class="block text-xs font-extrabold text-slate-900 hover:text-nova-700 underline decoration-nova-500 underline-offset-2">
+                                    @team.nova527 • Mở TikTok
+                                </a>
+
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" id="copy-tiktok-link-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition cursor-pointer">
+                                        📋 Sao chép link
+                                    </button>
+                                    <button type="button" onclick="openQrEditor('tiktok', 'TikTok')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition cursor-pointer">
+                                        Đổi QR/Link
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INSTAGRAM QR CARD -->
+                        <div class="bg-slate-50/70 hover:bg-white rounded-2xl p-5 border-2 border-pink-100 hover:border-pink-500 shadow-xs hover:shadow-md transition-all flex flex-col items-center justify-between">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                                    </svg>
+                                </span>
+                                <span class="font-bold text-sm text-slate-800">Instagram</span>
+                            </div>
+
+                            <div id="qr-container-instagram" class="w-40 h-40 bg-white p-2.5 rounded-2xl border border-slate-200 flex items-center justify-center overflow-hidden shadow-inner"></div>
+
+                            <div class="mt-3 text-center w-full space-y-1.5">
+                                <a id="link-instagram" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="block text-xs font-bold text-pink-700 hover:underline truncate">
+                                    @team.nova
+                                </a>
+                                <button type="button" onclick="openQrEditor('instagram', 'Instagram')" class="text-[11px] font-semibold text-slate-500 hover:text-pink-600 underline underline-offset-2 cursor-pointer">
+                                    Tải ảnh QR / Nhập link
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- BACK TO EDIT & SUMMARY TOGGLE -->
+                    <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <button type="button" id="back-to-edit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                            </svg>
+                            <span>Quay lại chỉnh sửa</span>
+                        </button>
+
+                        <button type="button" id="toggle-summary-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-nova-600 hover:bg-nova-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                            <span>📋 Tổng hợp câu trả lời vừa gửi</span>
+                            <span id="summary-chevron">▼</span>
+                        </button>
+                    </div>
+
+                    <!-- COLLAPSIBLE SUMMARY & EXPORT PANEL -->
+                    <div id="summary-panel" class="hidden pt-4 border-t border-slate-100 space-y-4 fade-in">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h4 class="text-sm sm:text-base font-extrabold text-slate-900">
+                                Tổng hợp câu trả lời vừa gửi
+                            </h4>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="export-json-btn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition cursor-pointer">
+                                    ⬇ Xuất JSON
+                                </button>
+                                <button type="button" id="export-csv-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                                    ⬇ Xuất CSV (Excel)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="summary-list" class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-3 text-sm"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: EDIT SOCIAL QR IMAGE OR URL -->
+    <div id="qr-editor-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="qr-editor-title" class="text-lg font-extrabold text-slate-900">Cập nhật mã QR</h3>
+                <button type="button" id="close-qr-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Tải ảnh mã QR thật từ máy</label>
+                    <input type="file" id="qr-editor-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-nova-100 file:text-nova-800 hover:file:bg-nova-200 cursor-pointer">
+                </div>
+
+                <div>
+                    <label for="qr-editor-url" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Hoặc nhập đường dẫn URL để tự sinh QR</label>
+                    <input type="url" id="qr-editor-url" placeholder="https://..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-nova-500">
+                </div>
+
+                <div>
+                    <label for="qr-editor-label" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Tên hiển thị / Link rút gọn</label>
+                    <input type="text" id="qr-editor-label" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-nova-500">
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-end gap-2.5">
+                <button type="button" id="cancel-qr-modal-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Hủy</button>
+                <button type="button" id="save-qr-modal-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-nova-600 hover:bg-nova-700 text-white shadow cursor-pointer">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold items-center gap-2 fade-in">
+        <span id="toast-emoji">✅</span>
+        <span id="toast-text">Đã lưu</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'team_nova_survey_v1';
+
+        const state = {
+            q5PhotoDataUrl: '',
+            q5PhotoName: '',
+            fbAvatarDataUrl: '',
+            fbPageName: 'Team Nova',
+            social: {
+                facebook: {
+                    url: 'https://www.facebook.com',
+                    label: 'fb.com/TeamNova',
+                    customImage: ''
+                },
+                tiktok: {
+                    url: 'https://www.tiktok.com/@team.nova527',
+                    label: '@team.nova527 • Mở TikTok',
+                    customImage: ''
+                },
+                instagram: {
+                    url: 'https://www.instagram.com',
+                    label: '@team.nova',
+                    customImage: ''
+                }
+            },
+            editingPlatform: null
+        };
+
+        function showToast(message, emoji = '✅') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-emoji').textContent = emoji;
+            document.getElementById('toast-text').textContent = message;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 2800);
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        // Build TikTok QR matrix pattern for @team.nova527
+        function buildTikTokQrMatrix() {
+            const group = document.getElementById('tiktok-matrix-dots');
+            if (!group) return;
+            group.innerHTML = '';
+
+            const seedText = 'https://www.tiktok.com/@team.nova527';
+            let hash = 2166136261;
+            for (let i = 0; i < seedText.length; i++) {
+                hash ^= seedText.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            const cell = 4.6;
+            const startX = 11;
+            const startY = 11;
+            const gridSize = 25;
+
+            for (let r = 0; r < gridSize; r++) {
+                for (let c = 0; c < gridSize; c++) {
+                    // Skip 3 finder zones
+                    const inTopLeft = r < 7 && c < 7;
+                    const inTopRight = r < 7 && c >= gridSize - 7;
+                    const inBottomLeft = r >= gridSize - 7 && c < 7;
+                    if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+                    // Skip center Nova badge area
+                    const x = startX + c * cell;
+                    const y = startY + r * cell;
+                    const distCenter = Math.hypot((x + cell / 2) - 70, (y + cell / 2) - 70);
+                    if (distCenter < 22) continue;
+
+                    hash ^= (r * 73856093) ^ (c * 19349663);
+                    hash = Math.imul(hash, 1540483477);
+                    const bit = ((hash >>> 13) & 1) === 1;
+
+                    if (bit) {
+                        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                        rect.setAttribute('x', x.toFixed(1));
+                        rect.setAttribute('y', y.toFixed(1));
+                        rect.setAttribute('width', (cell - 0.8).toFixed(1));
+                        rect.setAttribute('height', (cell - 0.8).toFixed(1));
+                        rect.setAttribute('rx', '1.1');
+
+                        // Occasional TikTok coral/cyan accent
+                        const accentRoll = (r * 13 + c * 7) % 23;
+                        if (accentRoll === 3) {
+                            rect.setAttribute('fill', '#fe2c55');
+                        } else if (accentRoll === 11) {
+                            rect.setAttribute('fill', '#0891b2');
+                        } else {
+                            rect.setAttribute('fill', '#0f172a');
+                        }
+                        group.appendChild(rect);
+                    }
+                }
+            }
+        }
+
+        // Render QR for Facebook and Instagram (or custom uploaded QR for any platform)
+        function renderSocialQRs() {
+            // Facebook
+            const fbBox = document.getElementById('qr-container-facebook');
+            const fbLink = document.getElementById('link-facebook');
+            fbLink.href = state.social.facebook.url;
+            fbLink.textContent = state.social.facebook.label;
+            fbBox.innerHTML = '';
+            if (state.social.facebook.customImage) {
+                fbBox.innerHTML = `<img src="${state.social.facebook.customImage}" alt="QR Facebook" class="w-full h-full object-contain rounded-lg">`;
+            } else if (typeof QRCode !== 'undefined') {
+                new QRCode(fbBox, {
+                    text: state.social.facebook.url,
+                    width: 134,
+                    height: 134,
+                    colorDark: '#1d4ed8',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+
+            // TikTok (@team.nova527)
+            const ttLink = document.getElementById('link-tiktok');
+            ttLink.href = state.social.tiktok.url;
+            ttLink.textContent = state.social.tiktok.label;
+            const ttSvg = document.getElementById('tiktok-matrix-svg');
+            const ttCustomImg = document.getElementById('tiktok-custom-img');
+            if (state.social.tiktok.customImage) {
+                ttSvg.classList.add('hidden');
+                ttCustomImg.src = state.social.tiktok.customImage;
+                ttCustomImg.classList.remove('hidden');
+            } else {
+                ttCustomImg.classList.add('hidden');
+                ttSvg.classList.remove('hidden');
+            }
+
+            // Instagram
+            const igBox = document.getElementById('qr-container-instagram');
+            const igLink = document.getElementById('link-instagram');
+            igLink.href = state.social.instagram.url;
+            igLink.textContent = state.social.instagram.label;
+            igBox.innerHTML = '';
+            if (state.social.instagram.customImage) {
+                igBox.innerHTML = `<img src="${state.social.instagram.customImage}" alt="QR Instagram" class="w-full h-full object-contain rounded-lg">`;
+            } else if (typeof QRCode !== 'undefined') {
+                new QRCode(igBox, {
+                    text: state.social.instagram.url,
+                    width: 134,
+                    height: 134,
+                    colorDark: '#be185d',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+        }
+
+        function updateQ10ToolBox() {
+            const selected = document.querySelector('input[name="q10"]:checked');
+            const box = document.getElementById('q10-tool-box');
+            const label = document.getElementById('q10-tool-label');
+            if (!selected) {
+                box.classList.add('hidden');
+                return;
+            }
+            if (selected.value === 'B. Đã dùng' || selected.value === 'C. Đang dùng') {
+                box.classList.remove('hidden');
+                label.innerHTML = `${selected.value} — Nhập tên công cụ đo lường phát thải / hành vi xanh: <span class="text-rose-500">*</span>`;
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function updateProgressBar() {
+            let completed = 0;
+            const total = 10;
+
+            if (document.getElementById('q1').value.trim()) completed++;
+            if (document.querySelector('input[name="q2"]:checked')) completed++;
+            if (document.getElementById('q3').value.trim()) completed++;
+            if (document.getElementById('q4').value.trim()) completed++;
+            // Q5 optional
+            if (document.querySelector('input[name="q6"]:checked')) completed++;
+            if (document.querySelector('input[name="q7"]:checked')) completed++;
+            if (document.querySelector('input[name="q8"]:checked')) completed++;
+            if (document.querySelectorAll('input[name="q9"]:checked').length > 0) completed++;
+
+            const q10 = document.querySelector('input[name="q10"]:checked');
+            if (q10) {
+                if (q10.value === 'A. Chưa') {
+                    completed++;
+                } else if (document.getElementById('q10-tool-input').value.trim()) {
+                    completed++;
+                }
+            }
+
+            if (document.querySelector('input[name="q11"]:checked')) completed++;
+
+            const pct = Math.round((completed / total) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-detail').textContent = `${completed}/${total} câu bắt buộc`;
+        }
+
+        function collectSurveyPayload() {
+            const q10Radio = document.querySelector('input[name="q10"]:checked')?.value || '';
+            const q10Tool = document.getElementById('q10-tool-input').value.trim();
+            const q10Answer = (q10Radio === 'B. Đã dùng' || q10Radio === 'C. Đang dùng')
+                ? `${q10Radio}: ${q10Tool}`
+                : q10Radio;
+
+            return {
+                submitted_at: new Date().toLocaleString('vi-VN'),
+                cau_1_ten: document.getElementById('q1').value.trim(),
+                cau_2_tuoi: document.querySelector('input[name="q2"]:checked')?.value || '',
+                cau_3_cong_viec: document.getElementById('q3').value.trim(),
+                cau_4_noi_o: document.getElementById('q4').value.trim(),
+                cau_5_anh_ca_nhan: state.q5PhotoName || 'Không tải ảnh',
+                cau_6_quan_tam_moi_truong: document.querySelector('input[name="q6"]:checked')?.value || '',
+                cau_7_tin_thoi_quen_xanh: document.querySelector('input[name="q7"]:checked')?.value || '',
+                cau_8_nhu_cau_muc_phat_thai: document.querySelector('input[name="q8"]:checked')?.value || '',
+                cau_9_lo_ngai: Array.from(document.querySelectorAll('input[name="q9"]:checked')).map((el) => el.value),
+                cau_10_cong_cu_do_luong: q10Answer,
+                cau_11_muon_thu_cong_cu_moi: document.querySelector('input[name="q11"]:checked')?.value || ''
+            };
+        }
+
+        function saveToLocalStorage() {
+            try {
+                const payload = collectSurveyPayload();
+                const draft = {
+                    q1: document.getElementById('q1').value,
+                    q2: document.querySelector('input[name="q2"]:checked')?.value || '',
+                    q3: document.getElementById('q3').value,
+                    q4: document.getElementById('q4').value,
+                    q5PhotoName: state.q5PhotoName,
+                    q6: document.querySelector('input[name="q6"]:checked')?.value || '',
+                    q7: document.querySelector('input[name="q7"]:checked')?.value || '',
+                    q8: document.querySelector('input[name="q8"]:checked')?.value || '',
+                    q9: Array.from(document.querySelectorAll('input[name="q9"]:checked')).map((el) => el.value),
+                    q10: document.querySelector('input[name="q10"]:checked')?.value || '',
+                    q10Tool: document.getElementById('q10-tool-input').value,
+                    q11: document.querySelector('input[name="q11"]:checked')?.value || '',
+                    lastSavedPayload: payload
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+            } catch (err) {
+                // Ignore storage quota issues gracefully
+            }
+        }
+
+        function restoreFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const draft = JSON.parse(raw);
+
+                if (draft.q1) document.getElementById('q1').value = draft.q1;
+                if (draft.q2) {
+                    const r2 = document.querySelector(`input[name="q2"][value="${CSS.escape(draft.q2)}"]`);
+                    if (r2) r2.checked = true;
+                }
+                if (draft.q3) document.getElementById('q3').value = draft.q3;
+                if (draft.q4) document.getElementById('q4').value = draft.q4;
+                if (draft.q5PhotoName) {
+                    state.q5PhotoName = draft.q5PhotoName;
+                    document.getElementById('q5-file-caption').textContent = draft.q5PhotoName;
+                }
+                if (draft.q6) {
+                    const r6 = document.querySelector(`input[name="q6"][value="${CSS.escape(draft.q6)}"]`);
+                    if (r6) r6.checked = true;
+                }
+                if (draft.q7) {
+                    const r7 = document.querySelector(`input[name="q7"][value="${CSS.escape(draft.q7)}"]`);
+                    if (r7) r7.checked = true;
+                }
+                if (draft.q8) {
+                    const r8 = document.querySelector(`input[name="q8"][value="${CSS.escape(draft.q8)}"]`);
+                    if (r8) r8.checked = true;
+                }
+                if (Array.isArray(draft.q9)) {
+                    draft.q9.forEach((val) => {
+                        const cb = document.querySelector(`input[name="q9"][value="${CSS.escape(val)}"]`);
+                        if (cb) cb.checked = true;
+                    });
+                }
+                if (draft.q10) {
+                    const r10 = document.querySelector(`input[name="q10"][value="${CSS.escape(draft.q10)}"]`);
+                    if (r10) r10.checked = true;
+                }
+                if (draft.q10Tool) {
+                    document.getElementById('q10-tool-input').value = draft.q10Tool;
+                }
+                if (draft.q11) {
+                    const r11 = document.querySelector(`input[name="q11"][value="${CSS.escape(draft.q11)}"]`);
+                    if (r11) r11.checked = true;
+                }
+
+                updateQ10ToolBox();
+                updateProgressBar();
+            } catch (err) {
+                // Ignore malformed storage
+            }
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.question-card').forEach((card) => {
+                card.classList.remove('ring-2', 'ring-rose-400', 'border-rose-300');
+            });
+            document.querySelectorAll('[id^="err-q"]').forEach((el) => el.classList.add('hidden'));
+        }
+
+        function setCardInvalid(cardId, errId, customMsg = null) {
+            const card = document.getElementById(cardId);
+            const err = document.getElementById(errId);
+            card.classList.add('ring-2', 'ring-rose-400', 'border-rose-300');
+            if (customMsg) err.textContent = customMsg;
+            err.classList.remove('hidden');
+            return card;
+        }
+
+        function validateFormBeforeNext() {
+            clearErrors();
+            let firstInvalid = null;
+
+            if (!document.getElementById('q1').value.trim()) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q1', 'err-q1');
+            }
+            if (!document.querySelector('input[name="q2"]:checked')) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q2', 'err-q2');
+            }
+            if (!document.getElementById('q3').value.trim()) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q3', 'err-q3');
+            }
+            if (!document.getElementById('q4').value.trim()) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q4', 'err-q4');
+            }
+            if (!document.querySelector('input[name="q6"]:checked')) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q6', 'err-q6');
+            }
+            if (!document.querySelector('input[name="q7"]:checked')) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q7', 'err-q7');
+            }
+            if (!document.querySelector('input[name="q8"]:checked')) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q8', 'err-q8');
+            }
+            if (document.querySelectorAll('input[name="q9"]:checked').length === 0) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q9', 'err-q9');
+            }
+
+            const q10 = document.querySelector('input[name="q10"]:checked');
+            const q10Tool = document.getElementById('q10-tool-input').value.trim();
+            if (!q10) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q10', 'err-q10', '⚠️ Vui lòng chọn một phương án ở câu 10.');
+            } else if ((q10.value === 'B. Đã dùng' || q10.value === 'C. Đang dùng') && !q10Tool) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q10', 'err-q10', '⚠️ Bạn đã chọn dùng/đang dùng — vui lòng nhập tên công cụ ở ô bên dưới.');
+            }
+
+            if (!document.querySelector('input[name="q11"]:checked')) {
+                firstInvalid = firstInvalid || setCardInvalid('card-q11', 'err-q11');
+            }
+
+            if (firstInvalid) {
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('Còn câu hỏi bắt buộc chưa hoàn thành!', '⚠️');
+                return false;
+            }
+            return true;
+        }
+
+        function renderSummaryList(payload) {
+            const rows = [
+                ['1. Bạn tên là gì?', payload.cau_1_ten],
+                ['2. Bạn bao nhiêu tuổi?', payload.cau_2_tuoi],
+                ['3. Bạn đang làm gì?', payload.cau_3_cong_viec],
+                ['4. Bạn là người ở đâu?', payload.cau_4_noi_o],
+                ['5. Ảnh về bản thân', payload.cau_5_anh_ca_nhan],
+                ['6. Quan tâm đến môi trường', payload.cau_6_quan_tam_moi_truong],
+                ['7. Niềm tin thay đổi thói quen xanh', payload.cau_7_tin_thoi_quen_xanh],
+                ['8. Nhu cầu tìm hiểu mức phát thải', payload.cau_8_nhu_cau_muc_phat_thai],
+                ['9. Điều lo ngại', payload.cau_9_lo_ngai.join(' ; ')],
+                ['10. Công cụ đo lường phát thải / hành vi xanh', payload.cau_10_cong_cu_do_luong],
+                ['11. Muốn thử công cụ so sánh phát thải sắp tới', payload.cau_11_muon_thu_cong_cu_moi]
+            ];
+
+            document.getElementById('summary-list').innerHTML = rows.map(([question, answer]) => `
+                <div class="pb-2.5 border-b border-slate-200/80 last:border-0 last:pb-0">
+                    <div class="text-xs font-bold text-slate-500">${escapeHtml(question)}</div>
+                    <div class="text-sm font-semibold text-slate-900 mt-0.5">${escapeHtml(answer)}</div>
+                </div>
+            `).join('');
+        }
+
+        function switchToPage2() {
+            saveToLocalStorage();
+            const payload = collectSurveyPayload();
+
+            document.getElementById('page-1').classList.add('hidden');
+            document.getElementById('page-2').classList.remove('hidden');
+
+            document.getElementById('step-label').textContent = 'Trang 2 / 2 • Cảm ơn & Kết nối Team Nova';
+            document.getElementById('progress-bar').style.width = '100%';
+            document.getElementById('progress-percent').textContent = '100%';
+            document.getElementById('progress-detail').textContent = 'Hoàn tất khảo sát';
+
+            document.getElementById('respondent-greeting').innerHTML =
+                `Cảm ơn <strong>${escapeHtml(payload.cau_1_ten)}</strong> đã chia sẻ! Dữ liệu đã được lưu. Hãy quét mã QR để kết nối cùng <strong>Team Nova</strong> nhé!`;
+
+            renderSummaryList(payload);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchToPage1() {
+            document.getElementById('page-2').classList.add('hidden');
+            document.getElementById('page-1').classList.remove('hidden');
+            document.getElementById('step-label').textContent = 'Trang 1 / 2 • Phiếu khảo sát (11 câu hỏi)';
+            updateProgressBar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Question 5 Photo Upload
+        function initPhotoUpload() {
+            const dropzone = document.getElementById('q5-dropzone');
+            const input = document.getElementById('q5-file');
+            const emptyState = document.getElementById('q5-empty-state');
+            const previewState = document.getElementById('q5-preview-state');
+            const previewImg = document.getElementById('q5-preview-img');
+            const caption = document.getElementById('q5-file-caption');
+            const removeBtn = document.getElementById('q5-remove-btn');
+
+            function loadPhoto(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    showToast('Vui lòng chọn file ảnh JPG, PNG hoặc WEBP', '⚠️');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    state.q5PhotoDataUrl = ev.target.result;
+                    state.q5PhotoName = file.name;
+                    previewImg.src = state.q5PhotoDataUrl;
+                    caption.textContent = file.name;
+                    emptyState.classList.add('hidden');
+                    previewState.classList.remove('hidden');
+                    previewState.classList.add('flex');
+                    saveToLocalStorage();
+                };
+                reader.readAsDataURL(file);
+            }
+
+            dropzone.addEventListener('click', (e) => {
+                if (e.target.closest('#q5-remove-btn')) return;
+                input.click();
+            });
+
+            input.addEventListener('change', (e) => {
+                if (e.target.files[0]) loadPhoto(e.target.files[0]);
+            });
+
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('border-nova-600', 'bg-nova-100/60');
+            });
+
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.classList.remove('border-nova-600', 'bg-nova-100/60');
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('border-nova-600', 'bg-nova-100/60');
+                if (e.dataTransfer.files[0]) loadPhoto(e.dataTransfer.files[0]);
+            });
+
+            removeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                input.value = '';
+                state.q5PhotoDataUrl = '';
+                state.q5PhotoName = '';
+                previewImg.src = '';
+                caption.textContent = '';
+                emptyState.classList.remove('hidden');
+                previewState.classList.add('hidden');
+                previewState.classList.remove('flex');
+                saveToLocalStorage();
+                showToast('Đã xóa ảnh ở câu 5', '🗑️');
+            });
+        }
+
+        // QR Editor Modal Handlers
+        function openQrEditor(platform, labelText) {
+            state.editingPlatform = platform;
+            document.getElementById('qr-editor-title').textContent = `Cập nhật mã QR ${labelText}`;
+            document.getElementById('qr-editor-file').value = '';
+            document.getElementById('qr-editor-url').value = state.social[platform].url;
+            document.getElementById('qr-editor-label').value = state.social[platform].label;
+            document.getElementById('qr-editor-modal').classList.remove('hidden');
+        }
+
+        function closeQrEditor() {
+            document.getElementById('qr-editor-modal').classList.add('hidden');
+            state.editingPlatform = null;
+        }
+
+        function applyQrEditor() {
+            const platform = state.editingPlatform;
+            if (!platform) return;
+
+            const fileInput = document.getElementById('qr-editor-file');
+            const urlVal = document.getElementById('qr-editor-url').value.trim();
+            const labelVal = document.getElementById('qr-editor-label').value.trim();
+
+            if (urlVal) state.social[platform].url = urlVal;
+            if (labelVal) state.social[platform].label = labelVal;
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    state.social[platform].customImage = ev.target.result;
+                    renderSocialQRs();
+                    showToast(`Đã cập nhật ảnh QR ${platform.toUpperCase()}!`);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                state.social[platform].customImage = '';
+                renderSocialQRs();
+                showToast(`Đã cập nhật link QR ${platform.toUpperCase()}!`);
+            }
+
+            closeQrEditor();
+        }
+
+        // Export helpers
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            buildTikTokQrMatrix();
+            renderSocialQRs();
+            restoreFromLocalStorage();
+            initPhotoUpload();
+
+            const form = document.getElementById('survey-form');
+            form.addEventListener('input', () => {
+                updateProgressBar();
+                saveToLocalStorage();
+            });
+            form.addEventListener('change', (e) => {
+                if (e.target.name === 'q10') updateQ10ToolBox();
+                updateProgressBar();
+                saveToLocalStorage();
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (validateFormBeforeNext()) {
+                    switchToPage2();
+                }
+            });
+
+            document.getElementById('clear-draft-btn').addEventListener('click', () => {
+                form.reset();
+                localStorage.removeItem(STORAGE_KEY);
+                state.q5PhotoDataUrl = '';
+                state.q5PhotoName = '';
+                document.getElementById('q5-empty-state').classList.remove('hidden');
+                document.getElementById('q5-preview-state').classList.add('hidden');
+                document.getElementById('q5-preview-state').classList.remove('flex');
+                updateQ10ToolBox();
+                clearErrors();
+                updateProgressBar();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast('Đã xóa nháp khảo sát', '🗑️');
+            });
+
+            // Copy TikTok URL button
+            document.getElementById('copy-tiktok-link-btn').addEventListener('click', () => {
+                const ttUrl = state.social.tiktok.url;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(ttUrl).then(() => {
+                        showToast('Đã sao chép link TikTok @team.nova527!');
+                    }).catch(() => {
+                        showToast(ttUrl, '🔗');
+                    });
+                } else {
+                    const tmp = document.createElement('input');
+                    tmp.value = ttUrl;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                    showToast('Đã sao chép link TikTok @team.nova527!');
+                }
+            });
+
+            // Facebook Avatar Upload
+            const fbAvatarInput = document.getElementById('fb-avatar-upload');
+            document.getElementById('change-fb-avatar-btn').addEventListener('click', () => {
+                fbAvatarInput.click();
+            });
+            fbAvatarInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    state.fbAvatarDataUrl = ev.target.result;
+                    document.getElementById('fb-avatar-svg').classList.add('hidden');
+                    const img = document.getElementById('fb-avatar-photo');
+                    img.src = state.fbAvatarDataUrl;
+                    img.classList.remove('hidden');
+                    document.getElementById('reset-fb-avatar-btn').classList.remove('hidden');
+                    showToast('Đã cập nhật Avatar Facebook Team Nova!');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('reset-fb-avatar-btn').addEventListener('click', () => {
+                state.fbAvatarDataUrl = '';
+                fbAvatarInput.value = '';
+                document.getElementById('fb-avatar-photo').classList.add('hidden');
+                document.getElementById('fb-avatar-svg').classList.remove('hidden');
+                document.getElementById('reset-fb-avatar-btn').classList.add('hidden');
+                showToast('Đã khôi phục Avatar mặc định');
+            });
+
+            // QR Modal events
+            document.getElementById('close-qr-modal-btn').addEventListener('click', closeQrEditor);
+            document.getElementById('cancel-qr-modal-btn').addEventListener('click', closeQrEditor);
+            document.getElementById('save-qr-modal-btn').addEventListener('click', applyQrEditor);
+
+            // Back & Summary controls
+            document.getElementById('back-to-edit-btn').addEventListener('click', switchToPage1);
+
+            document.getElementById('toggle-summary-btn').addEventListener('click', () => {
+                const panel = document.getElementById('summary-panel');
+                const chevron = document.getElementById('summary-chevron');
+                const isHidden = panel.classList.contains('hidden');
+                if (isHidden) {
+                    renderSummaryList(collectSurveyPayload());
+                    panel.classList.remove('hidden');
+                    chevron.textContent = '▲';
+                } else {
+                    panel.classList.add('hidden');
+                    chevron.textContent = '▼';
+                }
+            });
+
+            document.getElementById('export-json-btn').addEventListener('click', () => {
+                const payload = collectSurveyPayload();
+                downloadFile(JSON.stringify(payload, null, 2), `team-nova-survey-${Date.now()}.json`, 'application/json;charset=utf-8');
+                showToast('Đã xuất tệp JSON!');
+            });
+
+            document.getElementById('export-csv-btn').addEventListener('click', () => {
+                const payload = collectSurveyPayload();
+                const keys = Object.keys(payload);
+                const vals = keys.map((k) => {
+                    const v = Array.isArray(payload[k]) ? payload[k].join(' | ') : String(payload[k]);
+                    return `"${v.replace(/"/g, '""')}"`;
+                });
+                const csv = '\uFEFF' + keys.join(',') + '\n' + vals.join(',');
+                downloadFile(csv, `team-nova-survey-${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+                showToast('Đã xuất tệp CSV (Excel)!');
+            });
+        });
+    </script>
+</body>
+</html>
